@@ -11,6 +11,14 @@ pinned: false
 
 # 🎙️ Transcriptocast AI
 
+**[Try the interactive demo](https://prashant-ambati.github.io/transcriptocast/)** · [Demo source](docs/demo.js) · No sign-in required
+
+Turn an edited transcript into timed subtitles. Change the speaking rate and download a WebVTT file.
+
+Timings are estimated from word count. This caption editor runs locally alongside the separate Python audio and translation pipeline.
+
+Run locally with `python3 -m http.server 8000 --directory docs` and open http://localhost:8000.
+
 A powerful AI-powered application that provides **audio transcription**, **text summarization**, and **multi-language translation** capabilities. Built with FastAPI and deployed on Hugging Face Spaces.
 
 ## 🌟 Key Features
