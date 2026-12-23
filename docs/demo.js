@@ -124,6 +124,39 @@ function stamp(t) {
     String(ms % 1000).padStart(3, '0')
   )
 }
+button('Download SRT', () => {
+  const cues = vtt.trim().split('\n\n').slice(1)
+  download(
+    'captions.srt',
+    cues
+      .map(
+        (c, i) =>
+          i +
+          1 +
+          '\n' +
+          c.replace(
+            /^(.+?) --> (.+?)$/m,
+            (_, a, b) => a.replace('.', ',') + ' --> ' + b.replace('.', ','),
+          ),
+      )
+      .join('\n\n'),
+  )
+})
+const file = document.createElement('input')
+file.type = 'file'
+file.accept = '.txt'
+file.setAttribute('aria-label', 'Load plain text')
+panel.append('Load text · up to 12,000 characters', file)
+file.onchange = async () => {
+  if (!file.files.length) return
+  const text = await file.files[0].slice(0, 50000).text()
+  if (text.length > 12000) {
+    alert('Choose a shorter file.')
+    return
+  }
+  panel.querySelector('textarea').value = text
+  render()
+}
 function render() {
   let a = val('txt').trim().split(/\s+/).filter(Boolean),
     n = num('len'),
@@ -152,3 +185,11 @@ button('Download VTT', () => {
 })
 
 render()
+
+function download(name, text) {
+  const a = document.createElement('a')
+  a.download = name
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }))
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000)
+}

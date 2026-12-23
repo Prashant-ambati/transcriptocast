@@ -11,7 +11,7 @@ pinned: false
 
 # 🎙️ Transcriptocast AI
 
-**[Try the interactive demo](https://prashant-ambati.github.io/transcriptocast/)** · [Demo source](docs/demo.js) · No sign-in required
+[Showcase](https://prashant-ambati.github.io/Prashant-ambati/showcases/transcriptocast/) · **[Open live app](https://prashant-ambati.github.io/transcriptocast/)** · [App source](docs/demo.js) · No sign-in required
 
 Turn an edited transcript into timed subtitles. Change the speaking rate and download a WebVTT file.
 
@@ -130,3 +130,7 @@ For any questions or suggestions, please open an issue in the repository.
 Made with ❤️ by Prashant Ambati
 
 Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference 
+
+## Browser workspace
+
+Use the run library to save up to 12 reports in this browser and compare them side by side. Export a current run as CSV or JSON, or import a JSON report from this app. Reports include entered text and results. Review them before sharing. Uploaded image pixels are excluded.
